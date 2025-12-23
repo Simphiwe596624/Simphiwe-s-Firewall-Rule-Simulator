@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🔥 Simphiwe's Firewall Simulator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #111;
+            width: 600px;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.6);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 14px;
+            color: #bbb;
+            margin-bottom: 20px;
+        }
+
+        .log {
+            background: #000;
+            border-radius: 10px;
+            padding: 15px;
+            height: 220px;
+            overflow-y: auto;
+            font-family: monospace;
+            font-size: 14px;
+        }
+
+        .log-entry {
+            margin-bottom: 6px;
+        }
+
+        .allow {
+            color: #00ff7f;
+        }
+
+        .block {
+            color: #ff4c4c;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        button {
+            width: 32%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+        }
+
+        .btn-generate {
+            background: #1e90ff;
+            color: white;
+        }
+
+        .btn-simulate {
+            background: #ffa500;
+            color: black;
+        }
+
+        .btn-clear {
+            background: #ff4444;
+            color: white;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 12px;
+            color: #888;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🔐 Welcome to Simphiwe's Firewall</h1>
+
+    <div class="subtitle">
+        This project simulates a firewall by generating fake network traffic,
+        checking it against security rules, and logging whether each connection
+        is allowed or blocked. 🌐🔥
+    </div>
+
+    <div class="log" id="log"></div>
+
+    <div class="buttons">
+        <button class="btn-generate" onclick="generateIP()">🌐 Generate IP</button>
+        <button class="btn-simulate" onclick="simulateIPs(10)">⚡ Simulate x10</button>
+        <button class="btn-clear" onclick="clearLog()">🧹 Clear Log</button>
+    </div>
+
+    <footer>
+        Firewall Simulator • Educational Project • Cybersecurity Basics 🛡️
+    </footer>
+</div>
+
+<script>
+    // ---------------- Firewall Rules ----------------
+    const firewallRules = {
+        "192.168.1.1": "block",
+        "192.168.1.4": "block",
+        "192.168.1.9": "block",
+        "192.168.1.13": "block",
+        "192.168.1.16": "block",
+        "192.168.1.19": "block"
+    };
+
+    // ---------------- Firewall Logic ----------------
+    function generateRandomIP() {
+        const lastOctet = Math.floor(Math.random() * 21);
+        return `192.168.1.${lastOctet}`;
+    }
+
+    function checkFirewallRules(ip) {
+        return firewallRules[ip] || "allow";
+    }
+
+    // ---------------- UI Logic ----------------
+    function logMessage(message, type) {
+        const log = document.getElementById("log");
+        const entry = document.createElement("div");
+        entry.className = `log-entry ${type}`;
+        entry.textContent = message;
+        log.appendChild(entry);
+        log.scrollTop = log.scrollHeight;
+    }
+
+    function generateIP() {
+        const ip = generateRandomIP();
+        const action = checkFirewallRules(ip);
+        const code = Math.floor(Math.random() * (9999 - 8 + 1)) + 8;
+
+        if (action === "block") {
+            logMessage(`❌ BLOCKED | IP: ${ip} | Code: ${code}`, "block");
+        } else {
+            logMessage(`✅ ALLOWED | IP: ${ip} | Code: ${code}`, "allow");
+        }
+    }
+
+    function simulateIPs(count) {
+        for (let i = 0; i < count; i++) {
+            generateIP();
+        }
+    }
+
+    function clearLog() {
+        document.getElementById("log").innerHTML = "";
+    }
+</script>
+
+</body>
+</html>
